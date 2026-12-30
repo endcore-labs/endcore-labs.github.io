@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endcore Labs — Build · Experiment · Ship</title>
+<meta name="description" content="Endcore Labs is the personal lab of Endcore: web development, blockchain, automation, Android apps and security research. Build, experiment, ship.">
+<link rel="icon" type="image/png" href="assets/avatar.png">
+<meta property="og:title" content="Endcore Labs">
+<meta property="og:description" content="Build · Experiment · Ship — web, blockchain, automation and Android experiments by Endcore.">
+<meta property="og:image" content="https://endcore-labs.github.io/assets/avatar.png">
+<meta property="og:url" content="https://endcore-labs.github.io/">
+<meta name="theme-color" content="#070a1c">
+<style>
+  :root{
+    --bg:#070a1c; --bg2:#0a0e26; --card:rgba(255,255,255,.035);
+    --line:rgba(148,163,255,.14); --text:#eef2ff; --muted:#94a3c4;
+    --cyan:#22d3ee; --blue:#3884ff; --violet:#8b5cf6;
+    --grad:linear-gradient(92deg,var(--cyan),var(--blue) 55%,var(--violet));
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-2;
+    background:
+      radial-gradient(900px 520px at 85% -5%,rgba(56,132,255,.20),transparent 60%),
+      radial-gradient(760px 480px at -10% 30%,rgba(139,92,246,.16),transparent 60%),
+      radial-gradient(700px 500px at 60% 110%,rgba(34,211,238,.10),transparent 60%),
+      linear-gradient(180deg,var(--bg2),var(--bg) 40%,#050612)}
+  body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.5;
+    background-image:linear-gradient(rgba(148,163,255,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(148,163,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:rgba(7,10,28,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:14px;height:68px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.12rem;letter-spacing:-.02em}
+  .brand img{width:40px;height:40px;border-radius:11px}
+  .brand .labs{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav nav{margin-left:auto;display:flex;gap:30px;color:var(--muted);font-size:.95rem;font-weight:600}
+  .nav nav a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:999px;
+    font-weight:700;font-size:.95rem;border:1px solid var(--line);transition:.25s}
+  .btn.primary{background:var(--grad);border:none;color:#fff;box-shadow:0 8px 30px rgba(56,132,255,.35)}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(56,132,255,.45)}
+  .btn.ghost{background:var(--card)}
+  .btn.ghost:hover{border-color:rgba(148,163,255,.45);transform:translateY(-2px)}
+  @media(max-width:760px){.nav nav{display:none}}
+
+  .hero{padding:96px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:64px}}
+  .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--muted);
+    font-size:.8rem;font-weight:700;letter-spacing:.18em}
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);
+    box-shadow:0 0 12px var(--cyan);animation:pulse 2s infinite}
+  @keyframes pulse{50%{opacity:.35}}
+  h1{font-size:clamp(2.6rem,6vw,4.3rem);line-height:1.06;letter-spacing:-.03em;margin:26px 0 8px}
+  h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .role{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:700;color:var(--muted);min-height:1.6em}
+  .role .typed{color:var(--cyan)}
+  .role .caret{display:inline-block;width:3px;height:1em;background:var(--cyan);
+    vertical-align:-.12em;margin-left:3px;animation:pulse 1s steps(1) infinite}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:34em;margin:20px 0 34px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:44px;margin-top:52px;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.9rem;letter-spacing:-.02em}
+  .stat span{color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+
+  .hero-card{position:relative}
+  .logo-tile{border-radius:36px;overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.03) inset;
+    animation:float 7s ease-in-out infinite}
+  .logo-tile img{display:block;width:100%}
+  @keyframes float{50%{transform:translateY(-12px)}}
+  .term{margin-top:-46px;margin-left:34px;position:relative;background:rgba(10,14,38,.92);
+    border:1px solid var(--line);border-radius:16px;padding:16px 20px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .term .dots{display:flex;gap:7px;margin-bottom:12px}
+  .term .dots i{width:11px;height:11px;border-radius:50%}
+  .term .p{color:var(--violet)} .term .c{color:var(--cyan)} .term .o{color:var(--muted)}
+
+  section{padding:74px 0 10px}
+  .kicker{color:var(--cyan);font-weight:800;letter-spacing:.22em;font-size:.8rem;text-transform:uppercase}
+  h2{font-size:clamp(1.9rem,4vw,2.6rem);letter-spacing:-.025em;margin:10px 0 14px}
+  .sub{color:var(--muted);max-width:42em;margin-bottom:40px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;
+    transition:.3s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-5px);border-color:rgba(56,132,255,.5);
+    box-shadow:0 24px 50px rgba(0,0,0,.4)}
+  .card .icon{font-size:1.7rem;margin-bottom:16px}
+  .card h3{font-size:1.22rem;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tag{font-size:.68rem;font-weight:800;letter-spacing:.12em;padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line);color:var(--cyan);text-transform:uppercase}
+  .tag.soon{color:var(--violet)}
+  .card p{color:var(--muted);margin:10px 0 20px;font-size:.98rem;flex:1}
+  .card .links{display:flex;gap:18px;font-weight:700;font-size:.92rem}
+  .card .links a{color:var(--cyan)} .card .links a:hover{text-decoration:underline}
+
+  .chips{display:flex;flex-wrap:wrap;gap:12px}
+  .chip{padding:10px 20px;border-radius:999px;border:1px solid var(--line);
+    background:var(--card);font-weight:700;font-size:.95rem;transition:.25s}
+  .chip:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-2px)}
+
+  .about{display:grid;grid-template-columns:1.2fr .8fr;gap:26px}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px}
+  .panel p{color:var(--muted);margin-bottom:16px}
+  .panel p b{color:var(--text)}
+  .quote{font-size:1.25rem;font-weight:700;line-height:1.5;letter-spacing:-.01em}
+  .quote footer{margin-top:16px;color:var(--muted);font-size:.92rem;font-weight:600}
+  .facts{list-style:none}
+  .facts li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;
+    border-bottom:1px dashed var(--line);font-size:.97rem}
+  .facts li:last-child{border:none}
+  .facts span{color:var(--muted)} .facts b{text-align:right}
+
+  .connect{text-align:center;padding:90px 0 30px}
+  .connect .sub{margin:0 auto 36px}
+  .connect .cta{justify-content:center}
+  footer.site{border-top:1px solid var(--line);margin-top:80px;padding:34px 0 44px;
+    color:var(--muted);font-size:.92rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer.site .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><img src="assets/logo.svg" alt="Endcore Labs logo">endcore<span class="labs">-labs</span></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#stack">Stack</a>
+      <a href="#about">About</a>
+      <a href="#connect">Connect</a>
+    </nav>
+    <a class="btn ghost" href="https://github.com/endcore-labs" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <span class="badge"><span class="dot"></span>BUILD · EXPERIMENT · SHIP</span>
+      <h1>Aloha 👋<br>I'm <span class="grad">Endcore</span>.</h1>
+      <div class="role">I build <span class="typed" id="typed"></span><span class="caret"></span></div>
+      <p class="lead">Passionate about web development, blockchain and automation.
+        Currently working with Python, JavaScript and TypeScript — combining tech
+        and creativity to build fun, useful projects. Always learning, always experimenting.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">Explore projects</a>
+        <a class="btn ghost" href="https://github.com/Endijuan33" target="_blank" rel="noopener">github.com/Endijuan33 ↗</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-repos">—</b><span>Public repos</span></div>
+        <div class="stat"><b id="stat-followers">—</b><span>Followers</span></div>
+        <div class="stat"><b>2017</b><span>On GitHub since</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="logo-tile"><img src="assets/logo.svg" alt="Endcore Labs — E, core orb and orbit ring"></div>
+      <div class="term">
+        <div class="dots"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i></div>
+        <div><span class="p">endcore@labs</span>:<span class="c">~</span>$ sudo apt install happiness</div>
+        <div class="o">✓ happiness is already the newest version.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="projects">
+    <div class="kicker reveal">From the lab</div>
+    <h2 class="reveal">Projects &amp; experiments</h2>
+    <p class="sub reveal">Apps, tools and on-chain experiments — built in the open, shipped when they work,
+      and kept honest when they don't.</p>
+    <div class="grid">
+      <article class="card reveal">
+        <div class="icon">📡</div>
+        <h3>WireCat <span class="tag">Android</span></h3>
+        <p>A network monitor for Android with per-app traffic stats and a live monitor service.
+           Signed releases, built and published entirely through GitHub Actions.</p>
+        <div class="links"><a href="https://github.com/Endijuan33/Wirecat" target="_blank" rel="noopener">Repository ↗</a>
+        <a href="https://github.com/Endijuan33/Wirecat/releases" target="_blank" rel="noopener">Releases ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🚀</div>
+        <h3>GiwaMora <span class="tag">Web3</span></h3>
+        <p>A token launchpad experience on the GIWA chain, built on the Ammora SDK —
+           discover, launch and track tokens with a polished blue-violet interface.</p>
+        <div class="links"><a href="https://giwamora.pages.dev" target="_blank" rel="noopener">Live app ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🌉</div>
+        <h3>GIWA Bridge <span class="tag">Testnet</span></h3>
+        <p>A clean bridge UI for moving testnet assets on GIWA Sepolia —
+           testnet-only by design, mainnet hard-disabled.</p>
+        <div class="links"><a href="https://giwa-bridge.pages.dev" target="_blank" rel="noopener">Live app ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🃏</div>
+        <h3>DropDeck <span class="tag soon">In the lab</span></h3>
+        <p>An airdrop-farming manager: paste messy updates from Telegram or X and get structured
+           project cards, a daily queue and a deadline radar. Local-first, never touches your wallet.</p>
+        <div class="links"><a href="#connect">Follow along ↓</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🎲</div>
+        <h3>evm-vanity <span class="tag">Tooling</span></h3>
+        <p>An offline, localhost-only vanity address generator for EVM chains.
+           Keys are born and stay on your own machine — the way it should be.</p>
+        <div class="links"><a href="https://github.com/Endijuan33" target="_blank" rel="noopener">More on GitHub ↗</a></div>
+      </article>
+      <article class="card reveal">
+        <div class="icon">🛡️</div>
+        <h3>Security research <span class="tag">Bug bounty</span></h3>
+        <p>Smart-contract audits and bug-bounty hunting with a proof-first rule:
+           no claim without a reproducible PoC, no severity inflation, ever.</p>
+        <div class="links"><a href="#connect">Get in touch ↓</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="kicker reveal">Toolbox</div>
+    <h2 class="reveal">Tech stack</h2>
+    <p class="sub reveal">The tools I reach for most — from front-end interfaces to on-chain contracts
+      and the automation glue between them.</p>
+    <div class="chips reveal">
+      <span class="chip">JavaScript</span><span class="chip">TypeScript</span>
+      <span class="chip">React</span><span class="chip">Next.js</span>
+      <span class="chip">Python</span><span class="chip">Solidity</span>
+      <span class="chip">Kotlin</span><span class="chip">Android</span>
+      <span class="chip">HTML &amp; CSS</span><span class="chip">Linux</span>
+      <span class="chip">Automation</span><span class="chip">Web3</span>
+      <span class="chip">Smart-contract security</span><span class="chip">Reverse engineering</span>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="kicker reveal">About</div>
+    <h2 class="reveal">One person, many experiments</h2>
+    <p class="sub reveal">Endcore Labs is where everything ships from — a personal lab, not a company.</p>
+    <div class="about">
+      <div class="panel reveal">
+        <p>I'm <b>Endcore</b>, a builder from Indonesia working across <b>web development,
+           blockchain and automation</b>. My days mix front-end interfaces, Android apps,
+           smart-contract audits and the scripts that tie them together.</p>
+        <p>The lab rule is simple: <b>build it, experiment honestly, ship what works</b> —
+           and write down what didn't. Free and open where possible, careful with keys
+           and other people's money always.</p>
+        <div class="quote">“Code is like humor. When you have to explain it, it's bad.”
+          <footer>— Cory House, pinned on my GitHub profile</footer>
+        </div>
+      </div>
+      <div class="panel reveal">
+        <ul class="facts">
+          <li><span>Based in</span><b>Indonesia 🇮🇩</b></li>
+          <li><span>Timezone</span><b>WIB (UTC+7)</b></li>
+          <li><span>GitHub</span><b>@Endijuan33</b></li>
+          <li><span>Organization</span><b>@endcore-labs</b></li>
+          <li><span>Focus</span><b>Web · Web3 · Android · Security</b></li>
+          <li><span>Motto</span><b>sudo apt install happiness</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="connect" class="connect">
+    <div class="kicker reveal">Connect</div>
+    <h2 class="reveal">Let's connect and create!</h2>
+    <p class="sub reveal">Questions, collaboration, or a bug you want a second pair of eyes on —
+       my inbox is open.</p>
+    <div class="cta reveal">
+      <a class="btn primary" href="https://github.com/Endijuan33" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn ghost" href="https://t.me/endcore033" target="_blank" rel="noopener">Telegram ↗</a>
+      <a class="btn ghost" href="https://x.com/juanerror03" target="_blank" rel="noopener">X / Twitter ↗</a>
+      <a class="btn ghost" href="mailto:endcore.eth@gmail.com">Email ↗</a>
+    </div>
+  </section>
+
+  <footer class="site">
+    <div>© <span id="year">2026</span> <span class="grad">endcore-labs</span> · Build · Experiment · Ship</div>
+    <div>Hosted on GitHub Pages · <a href="https://github.com/endcore-labs/endcore-labs.github.io" target="_blank" rel="noopener">Source ↗</a></div>
+  </footer>
+
+</main>
+
+<script>
+  // typing roles
+  const roles = ["web apps.", "blockchain tools.", "Android apps.", "automation.",
+                 "security research.", "fun experiments."];
+  const el = document.getElementById("typed");
+  let ri = 0, ci = 0, del = false;
+  (function type(){
+    const word = roles[ri];
+    el.textContent = word.slice(0, ci);
+    let wait = del ? 38 : 78;
+    if (!del && ci === word.length){ wait = 1700; del = true; }
+    else if (del && ci === 0){ del = false; ri = (ri + 1) % roles.length; wait = 350; }
+    else ci += del ? -1 : 1;
+    setTimeout(type, wait);
+  })();
+
+  // live GitHub stats (falls back silently to the placeholders)
+  fetch("https://api.github.com/users/Endijuan33")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(u => {
+      document.getElementById("stat-repos").textContent = u.public_repos;
+      document.getElementById("stat-followers").textContent = u.followers;
+    }).catch(() => {});
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold: .12});
+  document.querySelectorAll(".reveal").forEach(n => io.observe(n));
+</script>
+</body>
+</html>
